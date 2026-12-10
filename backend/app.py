@@ -34,12 +34,14 @@ from db import (
     clear_user_transactions,
     create_user,
     delete_user_transaction,
+    ensure_db_initialized,
     get_db_backend_name,
     get_user_by_email,
     init_db,
     insert_transaction,
     insert_transactions_bulk,
     list_user_transactions,
+    ping_db,
     update_user_budget,
 )
 from generate_data import generate_expenses_csv
@@ -140,7 +142,7 @@ class TransactionCreate(BaseModel):
 
 @app.get("/health")
 def health_check():
-    init_db()
+    ping_db()
     return {
         "status": "ok",
         "service": "spend-outlier-tracker",
@@ -150,7 +152,7 @@ def health_check():
 
 @app.post("/auth/signup")
 def signup(payload: SignUpRequest):
-    init_db()
+    ensure_db_initialized()
     existing = get_user_by_email(payload.email)
     if existing:
         raise HTTPException(
@@ -175,7 +177,7 @@ def signup(payload: SignUpRequest):
 
 @app.post("/auth/login")
 def login(payload: LoginRequest):
-    init_db()
+    ensure_db_initialized()
     user = get_user_by_email(payload.email)
     if not user or not verify_password(payload.password, user["password_hash"]):
         raise HTTPException(

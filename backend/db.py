@@ -8,7 +8,7 @@ import sqlite3
 import ssl
 from contextlib import contextmanager
 from typing import Iterator, Optional
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 import pandas as pd
 
@@ -32,6 +32,21 @@ def _sqlite_path() -> str:
     return os.getenv("SQLITE_DB_PATH", DEFAULT_SQLITE_PATH).strip() or DEFAULT_SQLITE_PATH
 
 
+def _ssl_context_for(hostname: Optional[str], sslmode: str) -> Optional[ssl.SSLContext]:
+    mode = sslmode.lower()
+    if mode == "disable":
+        return None
+    if mode in ("verify-ca", "verify-full"):
+        return ssl.create_default_context()
+    if mode == "require" or (hostname and hostname not in ("localhost", "127.0.0.1")):
+        # Standard libpq sslmode=require encrypts TLS without rejecting self-signed cloud DB certs (e.g. Render).
+        ctx = ssl.create_default_context()
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+        return ctx
+    return None
+
+
 def _open_pg_connection():
     import pg8000.dbapi
 
@@ -42,22 +57,28 @@ def _open_pg_connection():
     parsed = urlparse(raw_url)
     query = parse_qs(parsed.query)
     sslmode = (query.get("sslmode") or [""])[0].lower()
+    ssl_context = _ssl_context_for(parsed.hostname, sslmode)
 
-    ssl_context = None
-    if sslmode in ("require", "verify-ca", "verify-full") or (
-        parsed.hostname and parsed.hostname not in ("localhost", "127.0.0.1")
-    ):
-        ssl_context = ssl.create_default_context()
+    connect_kwargs = {
+        "user": unquote(parsed.username or "postgres"),
+        "password": unquote(parsed.password or ""),
+        "host": parsed.hostname or "localhost",
+        "port": parsed.port or 5432,
+        "database": unquote((parsed.path or "/postgres").lstrip("/") or "postgres"),
+        "timeout": 15,
+    }
 
-    return pg8000.dbapi.connect(
-        user=parsed.username or "postgres",
-        password=parsed.password or "",
-        host=parsed.hostname or "localhost",
-        port=parsed.port or 5432,
-        database=(parsed.path or "/postgres").lstrip("/") or "postgres",
-        ssl_context=ssl_context,
-        timeout=15,
-    )
+    try:
+        return pg8000.dbapi.connect(**connect_kwargs, ssl_context=ssl_context)
+    except Exception as exc:
+        err_lower = str(exc).lower()
+        if (
+            ssl_context is not None
+            and sslmode not in ("require", "verify-ca", "verify-full")
+            and ("ssl" in err_lower or "wrong version number" in err_lower)
+        ):
+            return pg8000.dbapi.connect(**connect_kwargs, ssl_context=None)
+        raise
 
 
 @contextmanager
@@ -88,6 +109,29 @@ def get_conn() -> Iterator[tuple[object, str]]:
 
 def _q(sql: str, placeholder: str) -> str:
     return sql if placeholder == "?" else sql.replace("?", "%s")
+
+
+_initialized_targets: set[str] = set()
+
+
+def _target_key() -> str:
+    return _database_url() if is_postgres() else f"sqlite:{_sqlite_path()}"
+
+
+def ensure_db_initialized() -> None:
+    key = _target_key()
+    if key in _initialized_targets:
+        return
+    init_db()
+
+
+def ping_db() -> None:
+    ensure_db_initialized()
+    with get_conn() as (conn, _):
+        cur = conn.cursor()
+        cur.execute("SELECT 1")
+        cur.fetchone()
+        cur.close()
 
 
 def init_db() -> None:
@@ -125,6 +169,7 @@ def init_db() -> None:
             """
         )
         cur.close()
+    _initialized_targets.add(_target_key())
 
 
 def _row_to_user(row) -> Optional[dict]:
@@ -301,27 +346,29 @@ def insert_transactions_bulk(user_id: str, rows: list[dict]) -> int:
     if not rows:
         return 0
     base_time = dt.datetime.now(dt.timezone.utc)
+    params = [
+        (
+            str(row["id"]),
+            user_id,
+            str(row["date"]),
+            round(float(row["amount"]), 2),
+            str(row["merchant"]),
+            str(row["category"]),
+            (base_time + dt.timedelta(microseconds=idx)).isoformat(),
+        )
+        for idx, row in enumerate(rows)
+    ]
     with get_conn() as (conn, ph):
         cur = conn.cursor()
-        for idx, row in enumerate(rows):
-            created_at = (base_time + dt.timedelta(microseconds=idx)).isoformat()
-            cur.execute(
-                _q(
-                    """
-                    INSERT INTO transactions (id, user_id, date, amount, merchant, category, created_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    ph,
-                ),
-                (
-                    str(row["id"]),
-                    user_id,
-                    str(row["date"]),
-                    round(float(row["amount"]), 2),
-                    str(row["merchant"]),
-                    str(row["category"]),
-                    created_at,
-                ),
-            )
+        cur.executemany(
+            _q(
+                """
+                INSERT INTO transactions (id, user_id, date, amount, merchant, category, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                ph,
+            ),
+            params,
+        )
         cur.close()
-    return len(rows)
+    return len(params)
