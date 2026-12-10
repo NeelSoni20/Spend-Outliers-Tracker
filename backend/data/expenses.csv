@@ -1,0 +1,82 @@
+id,date,amount,merchant,category
+tx_19dc150a9e,2026-12-01,216.79,BookMyShow,Leisure
+tx_5430978259,2026-12-01,1890.0,Uber Intercity Airport,Travel
+tx_bd638c3b7d,2026-12-01,2200.0,BookMyShow IMAX Group,Leisure
+tx_22d405322a,2026-12-01,1450.0,Zomato Party Order,Food
+tx_328bfffc2d,2026-12-01,98.16,Udupi Darshini,Food
+tx_d3a4990fe4,2026-11-30,80.53,Chai Point,Food
+tx_072d79f4be,2026-11-28,153.52,Zomato,Food
+tx_a8d7900e3c,2026-11-28,443.2,Jio Fiber Topup,Essentials
+tx_2c8730f774,2026-11-28,289.39,BookMyShow,Leisure
+tx_49253ceb0e,2026-11-27,88.85,Swiggy,Food
+tx_f70f72c896,2026-11-27,148.03,Uber Moto,Travel
+tx_6da27bb9e7,2026-11-27,147.44,Udupi Darshini,Food
+tx_cd40114bbc,2026-11-25,372.58,PVR Popcorn,Leisure
+tx_ed9cab6215,2026-11-25,335.37,Zepto Daily,Essentials
+tx_4b7337ace0,2026-11-24,252.09,DMart Express,Essentials
+tx_2453be7fa2,2026-11-23,171.94,Zomato,Food
+tx_f1f55cd69f,2026-11-22,200.64,Swiggy,Food
+tx_12e19eef77,2026-11-22,71.98,College Canteen,Food
+tx_5fcaebcc5d,2026-11-21,36.72,Chai Point,Food
+tx_3064a771f5,2026-11-18,65.99,Udupi Darshini,Food
+tx_e8d960889e,2026-11-17,77.67,Uber Moto,Travel
+tx_bd487b66d7,2026-11-15,110.11,Campus Stationery,Other
+tx_c5ae5bf7de,2026-11-14,169.03,Swiggy,Food
+tx_7858532676,2026-11-13,138.71,IRCTC Express,Travel
+tx_a7f03b2964,2026-11-12,408.92,Crossword Books,Leisure
+tx_cb0cb5aceb,2026-11-12,96.4,College Canteen,Food
+tx_ff3eb5eb54,2026-11-12,143.11,Zomato,Food
+tx_a9a715062c,2026-11-11,257.87,Crossword Books,Leisure
+tx_50034a9c99,2026-11-10,77.53,Campus Stationery,Other
+tx_1729b02739,2026-11-08,213.43,PVR Popcorn,Leisure
+tx_7f96c3c488,2026-11-08,187.08,Zomato,Food
+tx_d5fb30cc04,2026-11-06,79.6,Uber Moto,Travel
+tx_755509f85d,2026-11-06,112.83,Uber Moto,Travel
+tx_41e513a7b1,2026-11-05,150.13,Campus Stationery,Other
+tx_4410b577d1,2026-11-05,22.55,Namma Metro,Travel
+tx_544fde135f,2026-11-05,40.88,Rapido Bike,Travel
+tx_9a179a228a,2026-11-04,337.67,Steam Wallet,Leisure
+tx_465e04e97e,2026-11-04,96.1,Udupi Darshini,Food
+tx_809bb48965,2026-11-04,315.11,Zepto Daily,Essentials
+tx_8fd685960c,2026-11-03,120.28,Uber Moto,Travel
+tx_67c51a366f,2026-11-03,93.06,College Canteen,Food
+tx_eb68a72021,2026-11-02,99.32,Swiggy,Food
+tx_46a93ca804,2026-11-02,43.62,Printout & Xerox,Other
+tx_b8aae67d2b,2026-10-31,36.62,BMTC Bus Pass,Travel
+tx_4969cc1162,2026-10-31,133.1,Zomato,Food
+tx_13d070931c,2026-10-31,183.66,Spotify Premium,Leisure
+tx_7ce7e00f57,2026-10-31,362.04,BookMyShow,Leisure
+tx_8001324f55,2026-10-30,144.92,Uber Moto,Travel
+tx_0f3e8a7fe7,2026-10-29,1620.0,Swiggy Weekend Feast,Food
+tx_3479705650,2026-10-27,105.34,Zomato,Food
+tx_3f45b40ce8,2026-10-26,202.01,Swiggy,Food
+tx_3895d5fea3,2026-10-26,132.39,Udupi Darshini,Food
+tx_11488408f2,2026-10-23,62.16,Printout & Xerox,Other
+tx_40fbe2ee8f,2026-10-23,94.01,Udupi Darshini,Food
+tx_696d735a1c,2026-10-22,155.14,Zomato,Food
+tx_c593e55c6a,2026-10-21,1950.0,IRCTC Tatkal Booking,Travel
+tx_6dd5a906f7,2026-10-21,67.65,Chai Point,Food
+tx_e9313a80bd,2026-10-21,83.05,Printout & Xerox,Other
+tx_1981811752,2026-10-19,238.43,Steam Wallet,Leisure
+tx_0099639a3c,2026-10-19,54.98,Namma Metro,Travel
+tx_9e4c103029,2026-10-18,154.22,Zomato,Food
+tx_50a783d932,2026-10-17,333.02,Steam Wallet,Leisure
+tx_1ee3b1ceff,2026-10-15,339.56,BookMyShow,Leisure
+tx_14db5bdc98,2026-10-14,113.84,College Canteen,Food
+tx_58517e3c54,2026-10-13,132.68,Auto Rickshaw,Travel
+tx_291165455c,2026-10-13,360.09,Crossword Books,Leisure
+tx_da702f328c,2026-10-12,73.02,Chai Point,Food
+tx_3e82ee99fd,2026-10-12,514.57,Jio Fiber Topup,Essentials
+tx_158aa5aa16,2026-10-12,507.91,Jio Fiber Topup,Essentials
+tx_a321f7257d,2026-10-09,58.95,Auto Rickshaw,Travel
+tx_11563fda8c,2026-10-08,165.62,Laundry Express,Other
+tx_e01627cbd0,2026-10-08,68.97,Uber Moto,Travel
+tx_d8dfba1907,2026-10-07,141.18,Udupi Darshini,Food
+tx_85fefd6c7a,2026-10-07,291.69,Blinkit Groceries,Essentials
+tx_7bedd16b8c,2026-10-07,46.2,College Canteen,Food
+tx_cff129bc39,2026-10-06,154.42,Third Wave Coffee,Food
+tx_c01fac1f00,2026-10-06,84.27,Campus Stationery,Other
+tx_97fb7fe4e8,2026-10-05,66.07,Chai Point,Food
+tx_2bd01463db,2026-10-05,422.12,Crossword Books,Leisure
+tx_1a65919c86,2026-10-04,158.86,Swiggy,Food
+tx_08cb9908b3,2026-10-04,114.66,Third Wave Coffee,Food
